@@ -10,7 +10,7 @@
 
 ## Decisions
 - One product page would be enough for the brief, but then clicking on a pair of boots would open a jacket. That breaks the purchase, so each piece has its page.
-- The 19 pages are filled in from one layout and one product list, so they cannot drift apart.
+- The 19 pages were filled in from one layout and one product list. Neither is in the repository, because the brief allows only HTML and Tailwind. From now on, a change to the layout has to be repeated in each file.
 - Shoes show shoe sizes. Accessories show "One size".
 
 ## Check
