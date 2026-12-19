@@ -40,7 +40,7 @@ npm run build
 
 ## What it does not do
 
-- The search bar opens the catalog, but it does not search.
+- The search bar opens the catalog, but it does not search. The catalog page says so.
 - The cart always shows the same three pieces, whatever is added.
 - Quantities in the cart cannot be changed, because the total could not follow.
 - There is no sign-in, and no order is placed.
