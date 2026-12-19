@@ -34,7 +34,7 @@ npm run build
 
 ## How it works without JavaScript
 
-- **Filters:** radio buttons and the CSS `:has()` selector. The rules are in `src/input.css`.
+- **Filters:** the category is the end of the address (`catalog.html#shirts`) and the size is a radio button. CSS `:target` and `:has()` hide the rest. The rules are in `src/input.css`.
 - **Account menu:** a `<details>` element.
 - **Payment form:** the browser checks the fields. They have no `name`, so nothing typed is sent anywhere.
 

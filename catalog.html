@@ -53,17 +53,17 @@
       <h1 class="font-label text-5xl leading-none sm:text-6xl">Catalog</h1>
 
       <form aria-label="Filter the catalog" autocomplete="off" class="mt-6 grid gap-5 border-y border-rule py-5">
-        <fieldset class="min-w-0">
-          <legend class="font-semibold">Category</legend>
-          <div class="mt-2 flex flex-wrap gap-2">
-            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-faded bg-white px-3 hover:border-ink has-checked:border-bleu has-checked:bg-bleu has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-thread"><input type="radio" id="category-all" name="category" value="all" class="sr-only" checked>All</label>
-            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-faded bg-white px-3 hover:border-ink has-checked:border-bleu has-checked:bg-bleu has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-thread"><input type="radio" id="category-jackets" name="category" value="jackets" class="sr-only">Jackets</label>
-            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-faded bg-white px-3 hover:border-ink has-checked:border-bleu has-checked:bg-bleu has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-thread"><input type="radio" id="category-shirts" name="category" value="shirts" class="sr-only">Shirts</label>
-            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-faded bg-white px-3 hover:border-ink has-checked:border-bleu has-checked:bg-bleu has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-thread"><input type="radio" id="category-pants" name="category" value="pants" class="sr-only">Pants</label>
-            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-faded bg-white px-3 hover:border-ink has-checked:border-bleu has-checked:bg-bleu has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-thread"><input type="radio" id="category-footwear" name="category" value="footwear" class="sr-only">Footwear</label>
-            <label class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center border border-faded bg-white px-3 hover:border-ink has-checked:border-bleu has-checked:bg-bleu has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-thread"><input type="radio" id="category-accessories" name="category" value="accessories" class="sr-only">Accessories</label>
-          </div>
-        </fieldset>
+        <nav aria-labelledby="category-label">
+          <p id="category-label" class="font-semibold">Category</p>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            <li><a href="#all" class="category-link inline-flex min-h-11 min-w-11 items-center justify-center border border-faded px-3 hover:border-ink">All</a></li>
+            <li><a href="#jackets" class="category-link inline-flex min-h-11 min-w-11 items-center justify-center border border-faded px-3 hover:border-ink">Jackets</a></li>
+            <li><a href="#shirts" class="category-link inline-flex min-h-11 min-w-11 items-center justify-center border border-faded px-3 hover:border-ink">Shirts</a></li>
+            <li><a href="#pants" class="category-link inline-flex min-h-11 min-w-11 items-center justify-center border border-faded px-3 hover:border-ink">Pants</a></li>
+            <li><a href="#footwear" class="category-link inline-flex min-h-11 min-w-11 items-center justify-center border border-faded px-3 hover:border-ink">Footwear</a></li>
+            <li><a href="#accessories" class="category-link inline-flex min-h-11 min-w-11 items-center justify-center border border-faded px-3 hover:border-ink">Accessories</a></li>
+          </ul>
+        </nav>
         <fieldset class="min-w-0">
           <legend class="font-semibold">Size</legend>
           <div class="mt-2 flex flex-wrap gap-2">
@@ -83,9 +83,14 @@
         </fieldset>
       </form>
 
-      <h2 class="sr-only">Pieces</h2>
-      <ul class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
-        <li data-product data-category="jackets" data-sizes="s m l xl" id="jackets" class="scroll-mt-4">
+      <h2 id="all" class="scroll-mt-96 pt-8 font-label text-3xl">All pieces</h2>
+      <h2 id="jackets" class="hidden target:block scroll-mt-96 pt-8 font-label text-3xl">Jackets</h2>
+      <h2 id="shirts" class="hidden target:block scroll-mt-96 pt-8 font-label text-3xl">Shirts</h2>
+      <h2 id="pants" class="hidden target:block scroll-mt-96 pt-8 font-label text-3xl">Pants</h2>
+      <h2 id="footwear" class="hidden target:block scroll-mt-96 pt-8 font-label text-3xl">Footwear</h2>
+      <h2 id="accessories" class="hidden target:block scroll-mt-96 pt-8 font-label text-3xl">Accessories</h2>
+      <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">
+        <li data-product data-category="jackets" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/chore-jacket.svg" alt="" width="400" height="440" class="h-auto w-full">
@@ -95,7 +100,7 @@
             <p class="mt-1 font-semibold">€145.00</p>
           </article>
         </li>
-        <li data-product data-category="jackets" data-sizes="m l xl" class="scroll-mt-4">
+        <li data-product data-category="jackets" data-sizes="m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/corduroy-jacket.svg" alt="" width="400" height="440" class="h-auto w-full">
@@ -105,7 +110,7 @@
             <p class="mt-1 font-semibold">€165.00</p>
           </article>
         </li>
-        <li data-product data-category="jackets" data-sizes="s m l xl" class="scroll-mt-4">
+        <li data-product data-category="jackets" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/shop-coat.svg" alt="" width="400" height="440" class="h-auto w-full">
@@ -115,7 +120,7 @@
             <p class="mt-1 font-semibold">€175.00</p>
           </article>
         </li>
-        <li data-product data-category="jackets" data-sizes="s m l xl" class="scroll-mt-4">
+        <li data-product data-category="jackets" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/quilted-vest.svg" alt="" width="400" height="440" class="h-auto w-full">
@@ -125,7 +130,7 @@
             <p class="mt-1 font-semibold">€95.00</p>
           </article>
         </li>
-        <li data-product data-category="shirts" data-sizes="s m l xl" id="shirts" class="scroll-mt-4">
+        <li data-product data-category="shirts" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/grandad-shirt.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -135,7 +140,7 @@
             <p class="mt-1 font-semibold">€75.00</p>
           </article>
         </li>
-        <li data-product data-category="shirts" data-sizes="s m l xl" class="scroll-mt-4">
+        <li data-product data-category="shirts" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/twill-shirt.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -145,7 +150,7 @@
             <p class="mt-1 font-semibold">€85.00</p>
           </article>
         </li>
-        <li data-product data-category="shirts" data-sizes="s m l" class="scroll-mt-4">
+        <li data-product data-category="shirts" data-sizes="s m l">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/flannel-shirt.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -155,7 +160,7 @@
             <p class="mt-1 font-semibold">€89.00</p>
           </article>
         </li>
-        <li data-product data-category="shirts" data-sizes="s m l xl" class="scroll-mt-4">
+        <li data-product data-category="shirts" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/sailor-jersey.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -165,7 +170,7 @@
             <p class="mt-1 font-semibold">€49.00</p>
           </article>
         </li>
-        <li data-product data-category="pants" data-sizes="s m l xl" id="pants" class="scroll-mt-4">
+        <li data-product data-category="pants" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/moleskin-trousers.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -175,7 +180,7 @@
             <p class="mt-1 font-semibold">€98.00</p>
           </article>
         </li>
-        <li data-product data-category="pants" data-sizes="m l xl" class="scroll-mt-4">
+        <li data-product data-category="pants" data-sizes="m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/carpenter-trousers.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -185,7 +190,7 @@
             <p class="mt-1 font-semibold">€120.00</p>
           </article>
         </li>
-        <li data-product data-category="pants" data-sizes="s m l xl" class="scroll-mt-4">
+        <li data-product data-category="pants" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/bib-overalls.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -195,7 +200,7 @@
             <p class="mt-1 font-semibold">€139.00</p>
           </article>
         </li>
-        <li data-product data-category="pants" data-sizes="s m l xl" class="scroll-mt-4">
+        <li data-product data-category="pants" data-sizes="s m l xl">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/canvas-shorts.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -205,7 +210,7 @@
             <p class="mt-1 font-semibold">€69.00</p>
           </article>
         </li>
-        <li data-product data-category="footwear" data-sizes="39 40 41 42 43 44" id="footwear" class="scroll-mt-4">
+        <li data-product data-category="footwear" data-sizes="39 40 41 42 43 44">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/work-boots.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -215,7 +220,7 @@
             <p class="mt-1 font-semibold">€210.00</p>
           </article>
         </li>
-        <li data-product data-category="footwear" data-sizes="39 40 41 42 43 44" class="scroll-mt-4">
+        <li data-product data-category="footwear" data-sizes="39 40 41 42 43 44">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/leather-derby.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -225,7 +230,7 @@
             <p class="mt-1 font-semibold">€175.00</p>
           </article>
         </li>
-        <li data-product data-category="footwear" data-sizes="40 41 42 43" class="scroll-mt-4">
+        <li data-product data-category="footwear" data-sizes="40 41 42 43">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/deck-shoes.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -235,7 +240,7 @@
             <p class="mt-1 font-semibold">€79.00</p>
           </article>
         </li>
-        <li data-product data-category="footwear" data-sizes="39 40 41 42 43 44" class="scroll-mt-4">
+        <li data-product data-category="footwear" data-sizes="39 40 41 42 43 44">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/garden-clogs.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -245,7 +250,7 @@
             <p class="mt-1 font-semibold">€59.00</p>
           </article>
         </li>
-        <li data-product data-category="accessories" data-sizes="one" id="accessories" class="scroll-mt-4">
+        <li data-product data-category="accessories" data-sizes="one">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/tool-tote.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -255,7 +260,7 @@
             <p class="mt-1 font-semibold">€55.00</p>
           </article>
         </li>
-        <li data-product data-category="accessories" data-sizes="one" class="scroll-mt-4">
+        <li data-product data-category="accessories" data-sizes="one">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/watch-beanie.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -265,7 +270,7 @@
             <p class="mt-1 font-semibold">€32.00</p>
           </article>
         </li>
-        <li data-product data-category="accessories" data-sizes="one" class="scroll-mt-4">
+        <li data-product data-category="accessories" data-sizes="one">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/neckerchief.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -275,7 +280,7 @@
             <p class="mt-1 font-semibold">€24.00</p>
           </article>
         </li>
-        <li data-product data-category="accessories" data-sizes="one" class="scroll-mt-4">
+        <li data-product data-category="accessories" data-sizes="one">
           <article class="group relative flex h-full flex-col">
             <div class="bg-sheet p-3 sm:p-5">
               <img src="assets/pieces/work-belt.svg" alt="" width="400" height="440" loading="lazy" class="h-auto w-full">
@@ -300,11 +305,11 @@
       <nav aria-labelledby="footer-categories">
         <h2 id="footer-categories" class="font-label text-xl">Categories</h2>
         <ul class="mt-2">
-          <li><a href="catalog.html?category=jackets#jackets" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Jackets</a></li>
-          <li><a href="catalog.html?category=shirts#shirts" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shirts</a></li>
-          <li><a href="catalog.html?category=pants#pants" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Pants</a></li>
-          <li><a href="catalog.html?category=footwear#footwear" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Footwear</a></li>
-          <li><a href="catalog.html?category=accessories#accessories" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Accessories</a></li>
+          <li><a href="catalog.html#jackets" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Jackets</a></li>
+          <li><a href="catalog.html#shirts" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shirts</a></li>
+          <li><a href="catalog.html#pants" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Pants</a></li>
+          <li><a href="catalog.html#footwear" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Footwear</a></li>
+          <li><a href="catalog.html#accessories" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Accessories</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-legal">
