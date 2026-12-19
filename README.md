@@ -2,6 +2,21 @@
 
 Prototype of an online store for Aubrelin, a fictional French workwear brand. HTML and Tailwind CSS, no JavaScript.
 
+The client has to be able to make a complete purchase: find a piece, read about it, check the cart, pay and see the confirmation. Everything else came second.
+
+## Pages
+
+| View | File |
+|---|---|
+| Home | `index.html` |
+| Catalog | `catalog.html` |
+| Product | `product.html`, and the other 19 pieces in `products/` |
+| Cart | `cart.html` |
+| Payment | `checkout.html`, then `order-confirmed.html` |
+| About and legal | `about.html` |
+
+`plans/` has the direction of the project and one plan per view, with the decisions and what was set aside.
+
 ## Run it
 
 ```bash
@@ -16,3 +31,26 @@ To change the styles:
 npm install
 npm run build
 ```
+
+## How it works without JavaScript
+
+- **Filters:** radio buttons and the CSS `:has()` selector. The rules are in `src/input.css`.
+- **Account menu:** a `<details>` element.
+- **Payment form:** the browser checks the fields. They have no `name`, so nothing typed is sent anywhere.
+
+## What it does not do
+
+- The search bar opens the catalog, but it does not search.
+- The cart always shows the same three pieces, whatever is added.
+- Quantities in the cart cannot be changed, because the total could not follow.
+- There is no sign-in, and no order is placed.
+
+All four need JavaScript or a server, which the brief leaves out.
+
+## Repeated code
+
+The navbar and the footer are copied into every page, because plain HTML cannot include one file in another. A change to either one has to be made in all 26 files.
+
+## Credits
+
+The drawings were made for this project. The fonts are Barlow and Barlow Condensed, under the [SIL Open Font License](assets/fonts/OFL.txt).
