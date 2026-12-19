@@ -1,0 +1,48 @@
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../products/*.html";
+
+@font-face {
+  font-family: "Barlow";
+  src: url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Barlow", "Segoe UI", Arial, sans-serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+
+  --color-ink: #17213d;
+  --color-faded: #4c5673;
+  --color-bleu: #2447a3;
+  --color-bleu-deep: #1a3479;
+  --color-thread: #b92d1c;
+  --color-paper: #f3f2ec;
+  --color-sheet: #e5e5de;
+  --color-rule: #bfc1bd;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-thread);
+    outline-offset: 3px;
+  }
+}
+
+/* Red running stitch: marks where one part of a page is joined to the next. */
+@utility stitch {
+  border-top: 2px dashed var(--color-thread);
+}
