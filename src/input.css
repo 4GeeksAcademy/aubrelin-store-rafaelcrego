@@ -46,3 +46,51 @@
 @utility stitch {
   border-top: 2px dashed var(--color-thread);
 }
+
+/* Catalog filters without JavaScript: each rule hides what does not match the checked option. */
+@layer components {
+  .catalog:has(#category-jackets:checked) [data-product]:not([data-category="jackets"]),
+  .catalog:has(#category-shirts:checked) [data-product]:not([data-category="shirts"]),
+  .catalog:has(#category-pants:checked) [data-product]:not([data-category="pants"]),
+  .catalog:has(#category-footwear:checked) [data-product]:not([data-category="footwear"]),
+  .catalog:has(#category-accessories:checked) [data-product]:not([data-category="accessories"]),
+  .catalog:has(#size-s:checked) [data-product]:not([data-sizes~="s"]),
+  .catalog:has(#size-m:checked) [data-product]:not([data-sizes~="m"]),
+  .catalog:has(#size-l:checked) [data-product]:not([data-sizes~="l"]),
+  .catalog:has(#size-xl:checked) [data-product]:not([data-sizes~="xl"]),
+  .catalog:has(#size-39:checked) [data-product]:not([data-sizes~="39"]),
+  .catalog:has(#size-40:checked) [data-product]:not([data-sizes~="40"]),
+  .catalog:has(#size-41:checked) [data-product]:not([data-sizes~="41"]),
+  .catalog:has(#size-42:checked) [data-product]:not([data-sizes~="42"]),
+  .catalog:has(#size-43:checked) [data-product]:not([data-sizes~="43"]),
+  .catalog:has(#size-44:checked) [data-product]:not([data-sizes~="44"]),
+  .catalog:has(#size-one:checked) [data-product]:not([data-sizes~="one"]) {
+    display: none;
+  }
+
+  /* Combinations with no pieces: clothes in a shoe size, shoes in a letter size, and so on. */
+  .no-match {
+    display: none;
+  }
+  .catalog:has(:is(#category-jackets, #category-shirts, #category-pants):checked):has(:is(#size-39, #size-40, #size-41, #size-42, #size-43, #size-44, #size-one):checked),
+  .catalog:has(#category-footwear:checked):has(:is(#size-s, #size-m, #size-l, #size-xl, #size-one):checked),
+  .catalog:has(#category-accessories:checked):not(:has(:is(#size-all, #size-one):checked)) {
+    .no-match {
+      display: block;
+    }
+    .piece-count {
+      display: none;
+    }
+  }
+
+  /* Hidden pieces are not counted, so the number follows the filters. */
+  .catalog {
+    counter-reset: pieces;
+  }
+  [data-product] {
+    counter-increment: pieces;
+  }
+  .piece-count::after {
+    content: counter(pieces) " of 20";
+  }
+}
