@@ -9,6 +9,7 @@
   <meta property="og:title" content="Payment | Aubrelin">
   <meta property="og:description" content="Finish your Aubrelin order in three steps: personal details, shipping address and card payment.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/assets/social-card.png">
   <meta property="og:url" content="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/checkout.html">
   <meta name="theme-color" content="#f3f2ec">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +32,7 @@
 
       <nav aria-label="Main" class="ml-auto flex items-center gap-4 font-label text-lg sm:gap-6">
         <a href="catalog.html" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Catalog</a>
-        <a href="cart.html" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Cart (3)</a>
+        <a href="cart.html" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Cart (4)</a>
         <details class="relative">
           <summary class="flex min-h-11 cursor-pointer items-center underline-offset-8 hover:underline">Account</summary>
           <div class="absolute right-0 z-10 mt-1 w-64 border border-ink bg-white p-4 font-sans text-base">
@@ -77,7 +78,7 @@
               </div>
               <div>
                 <label for="phone" class="block font-semibold">Phone</label>
-                <input id="phone" type="tel" autocomplete="tel" required pattern="[+0-9 .\(\)\-]{9,20}" aria-describedby="phone-hint" class="mt-1 min-h-12 w-full border border-faded bg-white px-3 user-invalid:border-2 user-invalid:border-thread">
+                <input id="phone" type="tel" autocomplete="tel" required pattern="\+?[0-9]([ .\-]?[0-9]){8,14}" aria-describedby="phone-hint" class="mt-1 min-h-12 w-full border border-faded bg-white px-3 user-invalid:border-2 user-invalid:border-thread">
                 <p id="phone-hint" class="mt-1 text-sm text-faded">For example, 06 12 34 56 78</p>
               </div>
             </div>
@@ -109,7 +110,7 @@
               <span class="stitch block"></span>
               <span class="flex items-baseline gap-3 pt-6"><span aria-hidden="true" class="font-label text-3xl text-thread sm:text-4xl">3</span><span class="font-label text-3xl leading-tight text-balance sm:text-4xl"><span class="sr-only">Step 3 of 3: </span>Card payment</span><span class="ml-auto hidden font-semibold text-bleu group-valid:inline">Complete</span></span>
             </legend>
-            <p class="mt-2"><strong class="font-semibold">Do not use a real card.</strong> This is a prototype: nothing you type here is sent or stored.</p>
+            <p class="mt-2"><strong class="font-semibold">Do not use a real card.</strong> This is a prototype: nothing you type here is sent.</p>
             <div class="mt-5 grid gap-5 sm:grid-cols-2">
               <div class="sm:col-span-2">
                 <label for="card-name" class="block font-semibold">Name on the card</label>
@@ -122,7 +123,7 @@
               </div>
               <div>
                 <label for="card-expiry" class="block font-semibold">Expiry date</label>
-                <input id="card-expiry" type="text" autocomplete="cc-exp" required inputmode="numeric" pattern="(0[1-9]|1[0-2])/?(2[6-9]|[3-9][0-9])" maxlength="5" aria-describedby="card-expiry-hint" class="mt-1 min-h-12 w-full border border-faded bg-white px-3 user-invalid:border-2 user-invalid:border-thread">
+                <input id="card-expiry" type="text" autocomplete="cc-exp" required inputmode="numeric" pattern="12/?26|(0[1-9]|1[0-2])/?(2[7-9]|[3-9][0-9])" maxlength="5" aria-describedby="card-expiry-hint" class="mt-1 min-h-12 w-full border border-faded bg-white px-3 user-invalid:border-2 user-invalid:border-thread">
                 <p id="card-expiry-hint" class="mt-1 text-sm text-faded">Month and year, as in 08/29</p>
               </div>
               <div>
@@ -145,7 +146,7 @@
           <dl class="mt-4 space-y-2">
             <div class="flex justify-between gap-4"><dt>Subtotal, before tax</dt><dd>€300.00</dd></div>
             <div class="flex justify-between gap-4"><dt>Tax (20% VAT)</dt><dd>€60.00</dd></div>
-            <div class="flex justify-between gap-4"><dt>Delivery in France</dt><dd>Free</dd></div>
+            <div class="flex justify-between gap-4"><dt>Delivery in mainland France</dt><dd>Free</dd></div>
             <div class="flex justify-between gap-4 border-t border-ink pt-3 font-label text-2xl"><dt>Total</dt><dd>€360.00</dd></div>
           </dl>
           <p class="mt-4"><a href="cart.html" class="inline-flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Back to the cart</a></p>
@@ -163,11 +164,11 @@
       <nav aria-labelledby="footer-categories">
         <h2 id="footer-categories" class="font-label text-xl">Categories</h2>
         <ul class="mt-2">
-          <li><a href="catalog.html?category=jackets#jackets" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Jackets</a></li>
-          <li><a href="catalog.html?category=shirts#shirts" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shirts</a></li>
-          <li><a href="catalog.html?category=pants#pants" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Pants</a></li>
-          <li><a href="catalog.html?category=footwear#footwear" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Footwear</a></li>
-          <li><a href="catalog.html?category=accessories#accessories" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Accessories</a></li>
+          <li><a href="catalog.html#jackets" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Jackets</a></li>
+          <li><a href="catalog.html#shirts" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shirts</a></li>
+          <li><a href="catalog.html#pants" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Pants</a></li>
+          <li><a href="catalog.html#footwear" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Footwear</a></li>
+          <li><a href="catalog.html#accessories" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Accessories</a></li>
         </ul>
       </nav>
       <nav aria-labelledby="footer-legal">

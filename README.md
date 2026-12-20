@@ -34,14 +34,14 @@ npm run build
 
 ## How it works without JavaScript
 
-- **Filters:** radio buttons and the CSS `:has()` selector. The rules are in `src/input.css`.
+- **Filters:** the category is the end of the address (`catalog.html#shirts`) and the size is a radio button. CSS `:target` and `:has()` hide the rest. The rules are in `src/input.css`.
 - **Account menu:** a `<details>` element.
 - **Payment form:** the browser checks the fields. They have no `name`, so nothing typed is sent anywhere.
 
 ## What it does not do
 
-- The search bar opens the catalog, but it does not search.
-- The cart always shows the same three pieces, whatever is added.
+- The search bar opens the catalog, but it does not search. The catalog page says so.
+- The cart always shows the same four pieces, whatever is added.
 - Quantities in the cart cannot be changed, because the total could not follow.
 - There is no sign-in, and no order is placed.
 

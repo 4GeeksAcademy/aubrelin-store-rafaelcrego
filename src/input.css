@@ -47,13 +47,17 @@
   border-top: 2px dashed var(--color-thread);
 }
 
-/* Catalog filters without JavaScript: each rule hides what does not match the checked option. */
+/*
+ * Catalog filters without JavaScript. The category is the part of the address after "#",
+ * so links from other pages open the catalog already filtered. The size is a radio button.
+ * Each rule hides what does not match.
+ */
 @layer components {
-  .catalog:has(#category-jackets:checked) [data-product]:not([data-category="jackets"]),
-  .catalog:has(#category-shirts:checked) [data-product]:not([data-category="shirts"]),
-  .catalog:has(#category-pants:checked) [data-product]:not([data-category="pants"]),
-  .catalog:has(#category-footwear:checked) [data-product]:not([data-category="footwear"]),
-  .catalog:has(#category-accessories:checked) [data-product]:not([data-category="accessories"]),
+  .catalog:has(#jackets:target) [data-product]:not([data-category="jackets"]),
+  .catalog:has(#shirts:target) [data-product]:not([data-category="shirts"]),
+  .catalog:has(#pants:target) [data-product]:not([data-category="pants"]),
+  .catalog:has(#footwear:target) [data-product]:not([data-category="footwear"]),
+  .catalog:has(#accessories:target) [data-product]:not([data-category="accessories"]),
   .catalog:has(#size-s:checked) [data-product]:not([data-sizes~="s"]),
   .catalog:has(#size-m:checked) [data-product]:not([data-sizes~="m"]),
   .catalog:has(#size-l:checked) [data-product]:not([data-sizes~="l"]),
@@ -72,9 +76,9 @@
   .no-match {
     display: none;
   }
-  .catalog:has(:is(#category-jackets, #category-shirts, #category-pants):checked):has(:is(#size-39, #size-40, #size-41, #size-42, #size-43, #size-44, #size-one):checked),
-  .catalog:has(#category-footwear:checked):has(:is(#size-s, #size-m, #size-l, #size-xl, #size-one):checked),
-  .catalog:has(#category-accessories:checked):not(:has(:is(#size-all, #size-one):checked)) {
+  .catalog:has(:is(#jackets, #shirts, #pants):target):has(:is(#size-39, #size-40, #size-41, #size-42, #size-43, #size-44, #size-one):checked),
+  .catalog:has(#footwear:target):has(:is(#size-s, #size-m, #size-l, #size-xl, #size-one):checked),
+  .catalog:has(#accessories:target):not(:has(:is(#size-all, #size-one):checked)) {
     .no-match {
       display: block;
     }
@@ -93,4 +97,25 @@
   .piece-count::after {
     content: counter(pieces) " of 20";
   }
+
+  /* The chosen category. With none in the address, it is "All". */
+  .category-link {
+    background: white;
+  }
+  .catalog:not(:has(h2:target)) [href="#all"],
+  .catalog:has(#all:target) [href="#all"],
+  .catalog:has(#jackets:target) [href="#jackets"],
+  .catalog:has(#shirts:target) [href="#shirts"],
+  .catalog:has(#pants:target) [href="#pants"],
+  .catalog:has(#footwear:target) [href="#footwear"],
+  .catalog:has(#accessories:target) [href="#accessories"] {
+    background: var(--color-bleu);
+    border-color: var(--color-bleu);
+    color: white;
+  }
+}
+
+/* "All pieces" is the heading only when no category is chosen. */
+.catalog:has(h2:not(#all):target) #all {
+  display: none;
 }
