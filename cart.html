@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | Aubrelin</title>
+  <meta name="description" content="Check the pieces in your Aubrelin cart, with prices, tax and total, before you pay.">
+  <link rel="canonical" href="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/cart.html">
+  <meta property="og:title" content="Your cart | Aubrelin">
+  <meta property="og:description" content="Check the pieces in your Aubrelin cart, with prices, tax and total, before you pay.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/assets/social-card.png">
+  <meta property="og:url" content="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/cart.html">
+  <meta name="theme-color" content="#f3f2ec">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-white">Skip to content</a>
+
+  <header class="border-b border-rule">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
+      <a href="index.html" class="inline-flex min-h-11 items-center font-label text-2xl tracking-wide text-bleu sm:text-3xl">Aubrelin</a>
+
+      <form action="catalog.html" role="search" class="order-last flex w-full md:order-none md:w-auto md:flex-1">
+        <label for="search" class="sr-only">Search the catalog</label>
+        <input id="search" name="q" type="search" placeholder="Jacket, boots, beanie" class="min-h-11 w-full min-w-0 border border-faded bg-white px-3 placeholder:text-faded">
+        <button type="submit" class="min-h-11 cursor-pointer border border-l-0 border-faded px-4 font-label text-lg hover:bg-sheet">Search</button>
+      </form>
+
+      <nav aria-label="Main" class="ml-auto flex items-center gap-4 font-label text-lg sm:gap-6">
+        <a href="catalog.html" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Catalog</a>
+        <a href="cart.html" aria-current="page" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Cart (4)</a>
+        <details class="relative">
+          <summary class="flex min-h-11 cursor-pointer items-center underline-offset-8 hover:underline">Account</summary>
+          <div class="absolute right-0 z-10 mt-1 w-64 border border-ink bg-white p-4 font-sans text-base">
+            <p>You are shopping as a guest.</p>
+            <ul class="my-2">
+              <li><a href="cart.html" class="flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Your cart</a></li>
+              <li><a href="checkout.html" class="flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Payment</a></li>
+              <li><a href="about.html#contact" class="flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Help and contact</a></li>
+            </ul>
+            <p class="text-sm text-faded">Sign-in is not part of this prototype.</p>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <h1 class="font-label text-5xl leading-none sm:text-6xl">Your cart</h1>
+      <p class="mt-3 max-w-prose text-faded">Sample order. The prototype always shows these four pieces, whatever you add.</p>
+
+      <div class="mt-8 grid items-start gap-10 lg:grid-cols-3">
+        <section aria-labelledby="cart-items" class="lg:col-span-2">
+          <h2 id="cart-items" class="sr-only">Pieces in your cart</h2>
+          <ul class="divide-y divide-rule border-y border-rule">
+            <li class="grid grid-cols-[5rem_1fr] gap-x-4 py-5 sm:grid-cols-[8rem_1fr] sm:gap-x-6">
+              <div class="self-start bg-sheet p-2"><img src="assets/pieces/chore-jacket.svg" alt="" width="400" height="440" class="h-auto w-full"></div>
+              <div>
+                <h3 class="font-label text-2xl leading-tight"><a href="product.html" class="underline-offset-4 hover:underline">Chore Jacket</a></h3>
+                <p class="text-faded">Workshop blue, size M</p>
+                <dl class="mt-3 grid grid-cols-[1.2fr_1fr_1.2fr] gap-x-1 sm:max-w-md">
+                  <div><dt class="text-sm text-faded">Unit price</dt><dd>€145.00</dd></div>
+                  <div><dt class="text-sm text-faded">Quantity</dt><dd>1</dd></div>
+                  <div><dt class="text-sm text-faded">Total</dt><dd class="font-semibold">€145.00</dd></div>
+                </dl>
+              </div>
+            </li>
+            <li class="grid grid-cols-[5rem_1fr] gap-x-4 py-5 sm:grid-cols-[8rem_1fr] sm:gap-x-6">
+              <div class="self-start bg-sheet p-2"><img src="assets/pieces/twill-shirt.svg" alt="" width="400" height="440" class="h-auto w-full"></div>
+              <div>
+                <h3 class="font-label text-2xl leading-tight"><a href="products/twill-shirt.html" class="underline-offset-4 hover:underline">Twill Work Shirt</a></h3>
+                <p class="text-faded">Faded blue, size L</p>
+                <dl class="mt-3 grid grid-cols-[1.2fr_1fr_1.2fr] gap-x-1 sm:max-w-md">
+                  <div><dt class="text-sm text-faded">Unit price</dt><dd>€85.00</dd></div>
+                  <div><dt class="text-sm text-faded">Quantity</dt><dd>2</dd></div>
+                  <div><dt class="text-sm text-faded">Total</dt><dd class="font-semibold">€170.00</dd></div>
+                </dl>
+              </div>
+            </li>
+            <li class="grid grid-cols-[5rem_1fr] gap-x-4 py-5 sm:grid-cols-[8rem_1fr] sm:gap-x-6">
+              <div class="self-start bg-sheet p-2"><img src="assets/pieces/work-belt.svg" alt="" width="400" height="440" class="h-auto w-full"></div>
+              <div>
+                <h3 class="font-label text-2xl leading-tight"><a href="products/work-belt.html" class="underline-offset-4 hover:underline">Leather Work Belt</a></h3>
+                <p class="text-faded">Tan, one size</p>
+                <dl class="mt-3 grid grid-cols-[1.2fr_1fr_1.2fr] gap-x-1 sm:max-w-md">
+                  <div><dt class="text-sm text-faded">Unit price</dt><dd>€45.00</dd></div>
+                  <div><dt class="text-sm text-faded">Quantity</dt><dd>1</dd></div>
+                  <div><dt class="text-sm text-faded">Total</dt><dd class="font-semibold">€45.00</dd></div>
+                </dl>
+              </div>
+            </li>
+          </ul>
+          <p class="mt-4"><a href="catalog.html" class="inline-flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Keep shopping</a></p>
+        </section>
+
+        <section aria-labelledby="summary" class="border border-ink bg-white p-6">
+          <h2 id="summary" class="font-label text-3xl">Summary</h2>
+          <dl class="mt-4 space-y-2">
+            <div class="flex justify-between gap-4"><dt>Subtotal, before tax</dt><dd>€300.00</dd></div>
+            <div class="flex justify-between gap-4"><dt>Tax (20% VAT)</dt><dd>€60.00</dd></div>
+            <div class="flex justify-between gap-4"><dt>Delivery in mainland France</dt><dd>Free</dd></div>
+            <div class="flex justify-between gap-4 border-t border-ink pt-3 font-label text-2xl"><dt>Total</dt><dd>€360.00</dd></div>
+          </dl>
+          <a href="checkout.html" class="mt-6 w-full inline-flex min-h-12 items-center justify-center bg-bleu px-6 font-label text-lg text-white hover:bg-bleu-deep">Purchase</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto bg-ink text-white">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-label text-2xl">Aubrelin</p>
+        <p class="mt-2 max-w-xs">Work clothes from Lyon, drawn piece by piece.</p>
+      </div>
+      <nav aria-labelledby="footer-categories">
+        <h2 id="footer-categories" class="font-label text-xl">Categories</h2>
+        <ul class="mt-2">
+          <li><a href="catalog.html#jackets" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Jackets</a></li>
+          <li><a href="catalog.html#shirts" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shirts</a></li>
+          <li><a href="catalog.html#pants" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Pants</a></li>
+          <li><a href="catalog.html#footwear" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Footwear</a></li>
+          <li><a href="catalog.html#accessories" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Accessories</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="font-label text-xl">Legal</h2>
+        <ul class="mt-2">
+          <li><a href="about.html#terms" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Terms and conditions</a></li>
+          <li><a href="about.html#privacy" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Privacy policy</a></li>
+          <li><a href="about.html#brand" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">About the brand</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="font-label text-xl">Contact</h2>
+        <address class="mt-2 not-italic">
+          <a href="mailto:hello@aubrelin.example" class="flex min-h-11 items-center underline-offset-4 hover:underline">hello@aubrelin.example</a>
+          <a href="tel:+33199004512" class="flex min-h-11 items-center underline-offset-4 hover:underline">+33 1 99 00 45 12</a>
+          <p class="py-2">Lyon, France</p>
+        </address>
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="border-t border-faded py-4 text-sm">Aubrelin is a fictional brand. This store is a prototype and sells nothing.</p>
+    </div>
+  </footer>
+</body>
+</html>

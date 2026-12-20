@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the brand and legal | Aubrelin</title>
+  <meta name="description" content="What Aubrelin makes, the terms and the privacy policy of this prototype, and how to get in touch.">
+  <link rel="canonical" href="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/about.html">
+  <meta property="og:title" content="About the brand and legal | Aubrelin">
+  <meta property="og:description" content="What Aubrelin makes, the terms and the privacy policy of this prototype, and how to get in touch.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/assets/social-card.png">
+  <meta property="og:url" content="https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/about.html">
+  <meta name="theme-color" content="#f3f2ec">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body class="flex min-h-screen flex-col bg-paper font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-white">Skip to content</a>
+
+  <header class="border-b border-rule">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
+      <a href="index.html" class="inline-flex min-h-11 items-center font-label text-2xl tracking-wide text-bleu sm:text-3xl">Aubrelin</a>
+
+      <form action="catalog.html" role="search" class="order-last flex w-full md:order-none md:w-auto md:flex-1">
+        <label for="search" class="sr-only">Search the catalog</label>
+        <input id="search" name="q" type="search" placeholder="Jacket, boots, beanie" class="min-h-11 w-full min-w-0 border border-faded bg-white px-3 placeholder:text-faded">
+        <button type="submit" class="min-h-11 cursor-pointer border border-l-0 border-faded px-4 font-label text-lg hover:bg-sheet">Search</button>
+      </form>
+
+      <nav aria-label="Main" class="ml-auto flex items-center gap-4 font-label text-lg sm:gap-6">
+        <a href="catalog.html" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Catalog</a>
+        <a href="cart.html" class="inline-flex min-h-11 items-center underline-offset-8 hover:underline aria-[current=page]:underline">Cart (4)</a>
+        <details class="relative">
+          <summary class="flex min-h-11 cursor-pointer items-center underline-offset-8 hover:underline">Account</summary>
+          <div class="absolute right-0 z-10 mt-1 w-64 border border-ink bg-white p-4 font-sans text-base">
+            <p>You are shopping as a guest.</p>
+            <ul class="my-2">
+              <li><a href="cart.html" class="flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Your cart</a></li>
+              <li><a href="checkout.html" class="flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Payment</a></li>
+              <li><a href="about.html#contact" class="flex min-h-11 items-center text-bleu underline underline-offset-4 hover:text-bleu-deep">Help and contact</a></li>
+            </ul>
+            <p class="text-sm text-faded">Sign-in is not part of this prototype.</p>
+          </div>
+        </details>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="flex-1">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <h1 class="font-label text-5xl leading-none sm:text-6xl">About and legal</h1>
+      <div class="mt-8 divide-y divide-rule border-t border-rule">
+        <section id="brand" aria-labelledby="brand-title" class="scroll-mt-4 py-8">
+          <h2 id="brand-title" class="font-label text-3xl leading-tight text-balance sm:text-4xl">About the brand</h2>
+          <p class="mt-3 max-w-prose text-lg">Aubrelin makes the clothes that French workshops, farms and building sites have worn for generations, and that people now wear every day.</p>
+          <p class="mt-3 max-w-prose text-lg">We draw every piece before we cut it. Those drawings are the ones you see in the store.</p>
+        </section>
+        <section id="terms" aria-labelledby="terms-title" class="scroll-mt-4 py-8">
+          <h2 id="terms-title" class="font-label text-3xl leading-tight text-balance sm:text-4xl">Terms and conditions</h2>
+          <p class="mt-3 max-w-prose text-lg">Aubrelin is a fictional brand and this store is a prototype. Nothing is for sale: prices, stock and delivery are examples.</p>
+          <p class="mt-3 max-w-prose text-lg">Prices include 20% VAT, as in any shop in France.</p>
+        </section>
+        <section id="privacy" aria-labelledby="privacy-title" class="scroll-mt-4 py-8">
+          <h2 id="privacy-title" class="font-label text-3xl leading-tight text-balance sm:text-4xl">Privacy policy</h2>
+          <p class="mt-3 max-w-prose text-lg">This site has no cookies, no analytics and no database. What you type on the payment page stays in your browser. It is never sent to us.</p>
+          <p class="mt-3 max-w-prose text-lg">The site is hosted on GitHub Pages, which may record the IP address of its visitors for security.</p>
+        </section>
+        <section id="contact" aria-labelledby="contact-title" class="scroll-mt-4 py-8">
+          <h2 id="contact-title" class="font-label text-3xl leading-tight text-balance sm:text-4xl">Contact</h2>
+          <p class="mt-3 max-w-prose text-lg">Email: <a href="mailto:hello@aubrelin.example" class="text-bleu underline underline-offset-4 hover:text-bleu-deep">hello@aubrelin.example</a></p>
+          <p class="mt-3 max-w-prose text-lg">Phone: <a href="tel:+33199004512" class="text-bleu underline underline-offset-4 hover:text-bleu-deep">+33 1 99 00 45 12</a></p>
+          <p class="mt-3 max-w-prose text-lg">Both are sample details and do not work.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-auto bg-ink text-white">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-label text-2xl">Aubrelin</p>
+        <p class="mt-2 max-w-xs">Work clothes from Lyon, drawn piece by piece.</p>
+      </div>
+      <nav aria-labelledby="footer-categories">
+        <h2 id="footer-categories" class="font-label text-xl">Categories</h2>
+        <ul class="mt-2">
+          <li><a href="catalog.html#jackets" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Jackets</a></li>
+          <li><a href="catalog.html#shirts" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Shirts</a></li>
+          <li><a href="catalog.html#pants" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Pants</a></li>
+          <li><a href="catalog.html#footwear" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Footwear</a></li>
+          <li><a href="catalog.html#accessories" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Accessories</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="font-label text-xl">Legal</h2>
+        <ul class="mt-2">
+          <li><a href="about.html#terms" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Terms and conditions</a></li>
+          <li><a href="about.html#privacy" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Privacy policy</a></li>
+          <li><a href="about.html#brand" class="inline-flex min-h-11 items-center underline-offset-4 hover:underline">About the brand</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="font-label text-xl">Contact</h2>
+        <address class="mt-2 not-italic">
+          <a href="mailto:hello@aubrelin.example" class="flex min-h-11 items-center underline-offset-4 hover:underline">hello@aubrelin.example</a>
+          <a href="tel:+33199004512" class="flex min-h-11 items-center underline-offset-4 hover:underline">+33 1 99 00 45 12</a>
+          <p class="py-2">Lyon, France</p>
+        </address>
+      </div>
+    </div>
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="border-t border-faded py-4 text-sm">Aubrelin is a fictional brand. This store is a prototype and sells nothing.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../products/*.html";
+
+@font-face {
+  font-family: "Barlow";
+  src: url("../assets/fonts/barlow-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("../assets/fonts/barlow-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Barlow", "Segoe UI", Arial, sans-serif;
+  --font-label: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+
+  --color-ink: #17213d;
+  --color-faded: #4c5673;
+  --color-bleu: #2447a3;
+  --color-bleu-deep: #1a3479;
+  --color-thread: #b92d1c;
+  --color-paper: #f3f2ec;
+  --color-sheet: #e5e5de;
+  --color-rule: #bfc1bd;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-thread);
+    outline-offset: 3px;
+  }
+}
+
+/* Red running stitch: marks where one part of a page is joined to the next. */
+@utility stitch {
+  border-top: 2px dashed var(--color-thread);
+}
+
+/*
+ * Catalog filters without JavaScript. The category is the part of the address after "#",
+ * so links from other pages open the catalog already filtered. The size is a radio button.
+ * Each rule hides what does not match.
+ */
+@layer components {
+  .catalog:has(#jackets:target) [data-product]:not([data-category="jackets"]),
+  .catalog:has(#shirts:target) [data-product]:not([data-category="shirts"]),
+  .catalog:has(#pants:target) [data-product]:not([data-category="pants"]),
+  .catalog:has(#footwear:target) [data-product]:not([data-category="footwear"]),
+  .catalog:has(#accessories:target) [data-product]:not([data-category="accessories"]),
+  .catalog:has(#size-s:checked) [data-product]:not([data-sizes~="s"]),
+  .catalog:has(#size-m:checked) [data-product]:not([data-sizes~="m"]),
+  .catalog:has(#size-l:checked) [data-product]:not([data-sizes~="l"]),
+  .catalog:has(#size-xl:checked) [data-product]:not([data-sizes~="xl"]),
+  .catalog:has(#size-39:checked) [data-product]:not([data-sizes~="39"]),
+  .catalog:has(#size-40:checked) [data-product]:not([data-sizes~="40"]),
+  .catalog:has(#size-41:checked) [data-product]:not([data-sizes~="41"]),
+  .catalog:has(#size-42:checked) [data-product]:not([data-sizes~="42"]),
+  .catalog:has(#size-43:checked) [data-product]:not([data-sizes~="43"]),
+  .catalog:has(#size-44:checked) [data-product]:not([data-sizes~="44"]),
+  .catalog:has(#size-one:checked) [data-product]:not([data-sizes~="one"]) {
+    display: none;
+  }
+
+  /* Combinations with no pieces: clothes in a shoe size, shoes in a letter size, and so on. */
+  .no-match {
+    display: none;
+  }
+  .catalog:has(:is(#jackets, #shirts, #pants):target):has(:is(#size-39, #size-40, #size-41, #size-42, #size-43, #size-44, #size-one):checked),
+  .catalog:has(#footwear:target):has(:is(#size-s, #size-m, #size-l, #size-xl, #size-one):checked),
+  .catalog:has(#accessories:target):not(:has(:is(#size-all, #size-one):checked)) {
+    .no-match {
+      display: block;
+    }
+    .piece-count {
+      display: none;
+    }
+  }
+
+  /* Hidden pieces are not counted, so the number follows the filters. */
+  .catalog {
+    counter-reset: pieces;
+  }
+  [data-product] {
+    counter-increment: pieces;
+  }
+  .piece-count::after {
+    content: counter(pieces) " of 20";
+  }
+
+  /* The chosen category. With none in the address, it is "All". */
+  .category-link {
+    background: white;
+  }
+  .catalog:not(:has(h2:target)) [href="#all"],
+  .catalog:has(#all:target) [href="#all"],
+  .catalog:has(#jackets:target) [href="#jackets"],
+  .catalog:has(#shirts:target) [href="#shirts"],
+  .catalog:has(#pants:target) [href="#pants"],
+  .catalog:has(#footwear:target) [href="#footwear"],
+  .catalog:has(#accessories:target) [href="#accessories"] {
+    background: var(--color-bleu);
+    border-color: var(--color-bleu);
+    color: white;
+  }
+}
+
+/* "All pieces" is the heading only when no category is chosen. */
+.catalog:has(h2:not(#all):target) #all {
+  display: none;
+}
