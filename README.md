@@ -2,6 +2,8 @@
 
 Prototype of an online store for Aubrelin, a fictional French workwear brand. HTML and Tailwind CSS, no JavaScript.
 
+**Live site:** https://4geeksacademy.github.io/aubrelin-store-rafaelcrego/
+
 The client has to be able to make a complete purchase: find a piece, read about it, check the cart, pay and see the confirmation. Everything else came second.
 
 ## Pages
@@ -46,6 +48,10 @@ npm run build
 - There is no sign-in, and no order is placed.
 
 All four need JavaScript or a server, which the brief leaves out.
+
+## PageSpeed
+
+100 in performance, accessibility, best practices and SEO for the home page on mobile, measured on 20 December 2026 on the public address: [screenshot](pagespeed-result.png). The performance score can move a few points between runs.
 
 ## Repeated code
 
